@@ -56,7 +56,7 @@ public class TopDownMovement : MonoBehaviour
     private void Steer()
     {
         float speedMult = IsDrifting ? driftTurnSpeedMultiplier : 1f;
-        float turnAmount = IsDrifting ? horizontalInput * turnSpeed * speedMult * Time.fixedDeltaTime : 0;
+        float turnAmount = horizontalInput * turnSpeed * speedMult * Time.fixedDeltaTime;
         rb.MoveRotation(rb.rotation * Quaternion.Euler(0f, turnAmount, 0f));
     }
 
@@ -88,24 +88,40 @@ public class TopDownMovement : MonoBehaviour
 
     private void Drive()
     {
-        float speed = moveSpeed * (IsDrifting ? driftSpeedMultiplier : 1f) * activeBoostMultiplier;
-        // W/S always thrusts along facing direction.
-        Vector3 forwardMove = transform.forward * moveInput;
+        // 1. Decompose current velocity into forward and sideways (lateral) components
+        float forwardSpeed = Vector3.Dot(rb.velocity, transform.forward);
+        float lateralSpeed = Vector3.Dot(rb.velocity, transform.right);
 
-        // A/D strafes sideways (no rotation) while NOT drifting. While drifting,
-        // A/D is consumed by Steer() to turn the character instead, so no strafe here.
-        Vector3 strafeMove = IsDrifting ? Vector3.zero : transform.right * horizontalInput;
+        // 2. Determine active traction
+        float activeTraction = IsDrifting ? driftTraction : normalTraction;
 
-        // ClampMagnitude (rather than normalize) keeps partial input strength
-        // if you ever switch to analog input, while still preventing diagonal
-        // movement from being faster than straight movement.
-        Vector3 targetVelocity = Vector3.ClampMagnitude(forwardMove + strafeMove, 1f) * speed;
-        targetVelocity.y = rb.velocity.y; // stays 0, Y position is frozen anyway
+        // 3. Apply friction to sideways movement (damping lateral velocity)
+        // High traction dampens it instantly; low traction lets it slide
+        float lateralDamp = Mathf.Clamp01(1f - activeTraction * Time.fixedDeltaTime);
+        Vector3 newLateralVelocity = transform.right * lateralSpeed * lateralDamp;
 
-        // This lerp is the whole trick: low traction means actual velocity
-        // lags behind the rotating forward vector, so the character slides
-        // in a wide arc instead of snapping to face the new direction.
-        float traction = IsDrifting ? driftTraction : normalTraction;
-        rb.velocity = Vector3.Lerp(rb.velocity, targetVelocity, traction * Time.fixedDeltaTime);
+        // 4. Calculate engine acceleration and dynamic deceleration rates
+        float targetSpeed = moveSpeed * (IsDrifting ? driftSpeedMultiplier : 1f) * activeBoostMultiplier;
+        
+        // Select acceleration/deceleration rate based on input and drift status
+        float activeAccelRate;
+        if (moveInput != 0f)
+        {
+            activeAccelRate = 8f; // standard engine acceleration/braking
+        }
+        else
+        {
+            // Coasting rates: extremely low while drifting to preserve slide speed
+            activeAccelRate = IsDrifting ? 0.3f : 1.5f;
+        }
+
+        // Gradually accelerate/decelerate forward speed toward targetSpeed based on input
+        float newForwardSpeed = Mathf.MoveTowards(forwardSpeed, moveInput * targetSpeed, activeAccelRate * moveSpeed * Time.fixedDeltaTime);
+        Vector3 newForwardVelocity = transform.forward * newForwardSpeed;
+
+        // 5. Combine and apply back to rigidbody
+        Vector3 newVelocity = newForwardVelocity + newLateralVelocity;
+        newVelocity.y = rb.velocity.y; // keep frozen Y constraint
+        rb.velocity = newVelocity;
     }
 }
