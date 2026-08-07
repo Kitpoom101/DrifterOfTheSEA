@@ -7,8 +7,22 @@ using UnityEngine;
 [RequireComponent(typeof(Collider))]
 public class CollectibleItem : MonoBehaviour
 {
-    [SerializeField] private int scoreValue = 1;
+    public enum ItemType { Score, Boost, Enemy, Heal }
+
+    [Header("Item Config")]
+    [SerializeField] private ItemType itemType = ItemType.Score;
     [SerializeField] private string itemName = "Common Item";
+
+    [Header("Score Settings")]
+    [SerializeField] private int scoreValue = 1;
+
+    [Header("Boost Settings")]
+    [SerializeField] private float minBoost = 2f;
+    [SerializeField] private float maxBoost = 10f;
+    [SerializeField] private float boostDuration = 3f;
+
+    [Header("Heart Settings")]
+    [SerializeField] private int heartChangeAmount = 1;
 
     private ItemSpawner spawner;
     private GameObject prefabSource;
@@ -36,17 +50,49 @@ public class CollectibleItem : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
 
-        // Add score through ScoreManager if it exists
-        if (ScoreManager.Instance != null)
+        switch (itemType)
         {
-            ScoreManager.Instance.AddScore(scoreValue);
-        }
-        else
-        {
-            Debug.LogWarning("ScoreManager instance not found in scene! Logging score addition locally.");
-        }
+            case ItemType.Score:
+                if (ScoreManager.Instance != null)
+                {
+                    ScoreManager.Instance.AddScore(scoreValue);
+                }
+                else
+                {
+                    Debug.LogWarning("ScoreManager instance not found in scene!");
+                }
+                Debug.Log($"Collected {itemName} (+{scoreValue} Score)");
+                break;
 
-        Debug.Log($"Collected {itemName} (+{scoreValue})");
+            case ItemType.Boost:
+                TopDownMovement movement = other.GetComponent<TopDownMovement>();
+                if (movement != null)
+                {
+                    float randomBoost = UnityEngine.Random.Range(minBoost, maxBoost);
+                    randomBoost = Mathf.Round(randomBoost * 10f) / 10f; // clean formatting
+                    movement.ApplySpeedBoost(randomBoost, boostDuration);
+                }
+                Debug.Log($"Collected {itemName} (Speed Boost Active!)");
+                break;
+
+            case ItemType.Enemy:
+                PlayerStats statsEnemy = other.GetComponent<PlayerStats>();
+                if (statsEnemy != null)
+                {
+                    statsEnemy.TakeDamage(heartChangeAmount);
+                }
+                Debug.Log($"Collected {itemName} (Took {heartChangeAmount} Damage!)");
+                break;
+
+            case ItemType.Heal:
+                PlayerStats statsHeal = other.GetComponent<PlayerStats>();
+                if (statsHeal != null)
+                {
+                    statsHeal.Heal(heartChangeAmount);
+                }
+                Debug.Log($"Collected {itemName} (Healed {heartChangeAmount} Hearts!)");
+                break;
+        }
 
         if (spawner != null && prefabSource != null)
         {
