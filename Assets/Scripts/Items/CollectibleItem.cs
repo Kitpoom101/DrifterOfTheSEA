@@ -49,6 +49,7 @@ public class CollectibleItem : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;
+        Debug.Log(itemType);
 
         switch (itemType)
         {
@@ -77,6 +78,7 @@ public class CollectibleItem : MonoBehaviour
 
             case ItemType.Enemy:
                 PlayerStats statsEnemy = other.GetComponent<PlayerStats>();
+                Debug.Log(itemType + "Ran here");
                 if (statsEnemy != null)
                 {
                     statsEnemy.TakeDamage(heartChangeAmount);

@@ -1,4 +1,5 @@
 using System;
+using Cinemachine;
 using UnityEngine;
 
 /// <summary>
@@ -9,6 +10,9 @@ public class PlayerStats : MonoBehaviour
     [Header("Hearts")]
     [SerializeField] private int maxHearts = 5;
     [SerializeField] private int currentHearts = 3;
+
+    [Header("Impuls Hit")]
+    [SerializeField] private CinemachineImpulseSource impulseSource;
 
     public int MaxHearts => maxHearts;
     public int CurrentHearts => currentHearts;
@@ -33,6 +37,7 @@ public class PlayerStats : MonoBehaviour
         currentHearts = Mathf.Max(currentHearts - amount, 0);
         Debug.Log($"Player took damage! Hearts: {currentHearts}/{maxHearts}");
         OnHeartsChanged?.Invoke(currentHearts);
+        impulseSource.GenerateImpulse(Vector3.right);
 
         if (currentHearts <= 0)
         {

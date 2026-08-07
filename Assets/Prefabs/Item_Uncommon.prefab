@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: -5536673242442058280}
   m_Layer: 0
   m_Name: Item_Uncommon
-  m_TagString: Untagged
+  m_TagString: Friendly
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -120,5 +120,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c9953c2dc2d69c4a9fc0cf1c512e70a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  scoreValue: 5
+  itemType: 0
   itemName: Uncommon Barrel
+  scoreValue: 5
+  minBoost: 2
+  maxBoost: 10
+  boostDuration: 3
+  heartChangeAmount: 1

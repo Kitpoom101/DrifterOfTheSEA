@@ -3,11 +3,15 @@
   "WorkspaceRootPath": "E:\\Unity\\Game\\DrifterOfTheSEA\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|E:\\Unity\\Game\\DrifterOfTheSEA\\assets\\scripts\\topdowncameracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|e:\\unity\\game\\drifterofthesea\\assets\\shader\\newunlitshader.shader||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|solutionrelative:assets\\shader\\newunlitshader.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|e:\\unity\\game\\drifterofthesea\\assets\\scripts\\topdowncameracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\topdowncameracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|e:\\unity\\game\\drifterofthesea\\assets\\scripts\\topdownmovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|E:\\Unity\\Game\\DrifterOfTheSEA\\assets\\scripts\\topdownmovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\topdownmovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -30,11 +34,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
+              "Title": "NewUnlitShader.shader",
+              "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Shader\\NewUnlitShader.shader",
+              "RelativeDocumentMoniker": "Assets\\Shader\\NewUnlitShader.shader",
+              "ToolTip": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Shader\\NewUnlitShader.shader",
+              "RelativeToolTip": "Assets\\Shader\\NewUnlitShader.shader",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
+              "WhenOpened": "2026-08-07T06:38:25.426Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "ItemSpawner.cs",
               "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\Items\\ItemSpawner.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Items\\ItemSpawner.cs",
@@ -46,7 +63,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Collectabel.cs",
               "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\Items\\Collectabel.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Items\\Collectabel.cs",
@@ -58,7 +75,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "FloorGenerator.cs",
               "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\FloorGenerator.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\FloorGenerator.cs",
@@ -70,7 +87,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "TopDownCameraController.cs",
               "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\TopDownCameraController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\TopDownCameraController.cs",
@@ -83,7 +100,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "TopDownMovement.cs",
               "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\TopDownMovement.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\TopDownMovement.cs",
@@ -91,8 +108,7 @@
               "RelativeToolTip": "Assets\\Scripts\\TopDownMovement.cs",
               "ViewState": "AgIAAC0AAAAAAAAAAAAswDkAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-05T09:11:57.375Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-05T09:11:57.375Z"
             }
           ]
         }
