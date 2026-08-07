@@ -1,0 +1,104 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\Unity\\Game\\DrifterOfTheSEA\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|E:\\Unity\\Game\\DrifterOfTheSEA\\assets\\scripts\\topdownmovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\topdownmovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|E:\\Unity\\Game\\DrifterOfTheSEA\\assets\\scripts\\topdowncameracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\topdowncameracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|e:\\unity\\game\\drifterofthesea\\assets\\scripts\\items\\itemspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\items\\itemspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|e:\\unity\\game\\drifterofthesea\\assets\\scripts\\items\\collectabel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\items\\collectabel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|E:\\Unity\\Game\\DrifterOfTheSEA\\assets\\scripts\\floorgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\floorgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ItemSpawner.cs",
+              "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\Items\\ItemSpawner.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Items\\ItemSpawner.cs",
+              "ToolTip": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\Items\\ItemSpawner.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Items\\ItemSpawner.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAwDgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-05T14:55:48.32Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Collectabel.cs",
+              "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\Items\\Collectabel.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Items\\Collectabel.cs",
+              "ToolTip": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\Items\\Collectabel.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Items\\Collectabel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-05T14:55:10.995Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FloorGenerator.cs",
+              "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\FloorGenerator.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\FloorGenerator.cs",
+              "ToolTip": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\FloorGenerator.cs",
+              "RelativeToolTip": "Assets\\Scripts\\FloorGenerator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-05T14:54:30.65Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TopDownCameraController.cs",
+              "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\TopDownCameraController.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\TopDownCameraController.cs",
+              "ToolTip": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\TopDownCameraController.cs",
+              "RelativeToolTip": "Assets\\Scripts\\TopDownCameraController.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAAwCQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-05T09:21:05.841Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TopDownMovement.cs",
+              "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\TopDownMovement.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\TopDownMovement.cs",
+              "ToolTip": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\TopDownMovement.cs",
+              "RelativeToolTip": "Assets\\Scripts\\TopDownMovement.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAswDkAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-05T09:11:57.375Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
