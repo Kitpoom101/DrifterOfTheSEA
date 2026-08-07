@@ -7,8 +7,16 @@ using UnityEngine;
 /// </summary>
 public class ItemSpawner : MonoBehaviour
 {
-    [Header("Item")]
-    [SerializeField] private GameObject itemPrefab;
+    [System.Serializable]
+    public struct SpawnableItem
+    {
+        public GameObject prefab;
+        [Tooltip("Higher weight makes this item spawn more frequently relative to others.")]
+        public float spawnWeight;
+    }
+
+    [Header("Items")]
+    [SerializeField] private List<SpawnableItem> spawnableItems = new List<SpawnableItem>();
     [SerializeField] private float itemHeight = 0.5f; // sits above the floor
 
     [Header("Spawn Area")]
@@ -22,15 +30,16 @@ public class ItemSpawner : MonoBehaviour
     [SerializeField] private int maxActiveItems = 20;
 
     private readonly List<GameObject> spawnedItems = new List<GameObject>();
+    private readonly Dictionary<GameObject, Queue<GameObject>> itemPools = new Dictionary<GameObject, Queue<GameObject>>();
     private float timer;
 
     private void Update()
     {
-        if (target == null || itemPrefab == null) return;
+        if (target == null || spawnableItems == null || spawnableItems.Count == 0) return;
 
-        // Unity overloads == for destroyed objects, so this correctly drops
-        // items that were collected (and therefore Destroy()'d) since last check.
-        spawnedItems.RemoveAll(item => item == null);
+        // Clean up spawnedItems list: remove null references (e.g. if destroyed externally)
+        // or items that have been deactivated (returned to pool).
+        spawnedItems.RemoveAll(item => item == null || !item.activeSelf);
 
         if (spawnedItems.Count >= maxActiveItems) return;
 
@@ -44,6 +53,9 @@ public class ItemSpawner : MonoBehaviour
 
     private void SpawnItem()
     {
+        GameObject selectedPrefab = GetWeightedRandomItem();
+        if (selectedPrefab == null) return;
+
         Vector2 randomOffset;
         do
         {
@@ -51,7 +63,87 @@ public class ItemSpawner : MonoBehaviour
         } while (randomOffset.magnitude < minDistanceFromTarget);
 
         Vector3 spawnPos = target.position + new Vector3(randomOffset.x, itemHeight, randomOffset.y);
-        GameObject item = Instantiate(itemPrefab, spawnPos, Quaternion.identity);
+
+        GameObject item = GetOrCreatePooledItem(selectedPrefab, spawnPos, Quaternion.identity);
         spawnedItems.Add(item);
+    }
+
+    private GameObject GetOrCreatePooledItem(GameObject prefab, Vector3 position, Quaternion rotation)
+    {
+        if (!itemPools.TryGetValue(prefab, out Queue<GameObject> pool))
+        {
+            pool = new Queue<GameObject>();
+            itemPools[prefab] = pool;
+        }
+
+        GameObject item;
+        if (pool.Count > 0)
+        {
+            item = pool.Dequeue();
+            item.transform.position = position;
+            item.transform.rotation = rotation;
+            item.SetActive(true);
+        }
+        else
+        {
+            // Instantiate as child of this ItemSpawner to keep Hierarchy clean
+            item = Instantiate(prefab, position, rotation, transform);
+
+            CollectibleItem collectible = item.GetComponent<CollectibleItem>();
+            if (collectible != null)
+            {
+                collectible.Initialize(this, prefab);
+            }
+        }
+
+        return item;
+    }
+
+    /// <summary>
+    /// Deactivates an item and returns it to the corresponding prefab pool.
+    /// </summary>
+    public void DespawnItem(GameObject itemInstance, GameObject prefabSource)
+    {
+        if (itemInstance == null || prefabSource == null) return;
+
+        itemInstance.SetActive(false);
+
+        if (!itemPools.TryGetValue(prefabSource, out Queue<GameObject> pool))
+        {
+            pool = new Queue<GameObject>();
+            itemPools[prefabSource] = pool;
+        }
+
+        pool.Enqueue(itemInstance);
+    }
+
+    private GameObject GetWeightedRandomItem()
+    {
+        float totalWeight = 0f;
+        foreach (var item in spawnableItems)
+        {
+            if (item.prefab != null && item.spawnWeight > 0f)
+            {
+                totalWeight += item.spawnWeight;
+            }
+        }
+
+        if (totalWeight <= 0f) return null;
+
+        float randomValue = Random.Range(0f, totalWeight);
+        float currentSum = 0f;
+
+        foreach (var item in spawnableItems)
+        {
+            if (item.prefab == null || item.spawnWeight <= 0f) continue;
+
+            currentSum += item.spawnWeight;
+            if (randomValue <= currentSum)
+            {
+                return item.prefab;
+            }
+        }
+
+        return null;
     }
 }

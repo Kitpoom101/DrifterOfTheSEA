@@ -151,7 +151,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d156b36e2914a7445889431f27c45305, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemPrefab: {fileID: 600099809045636927, guid: 814bb428a16691847bce5db884bedba5, type: 3}
+  spawnableItems:
+  - prefab: {fileID: 600099809045636927, guid: 814bb428a16691847bce5db884bedb11, type: 3}
+    spawnWeight: 70
+  - prefab: {fileID: 600099809045636927, guid: 814bb428a16691847bce5db884bedb22, type: 3}
+    spawnWeight: 25
+  - prefab: {fileID: 600099809045636927, guid: 814bb428a16691847bce5db884bedb33, type: 3}
+    spawnWeight: 5
   itemHeight: 0.5
   target: {fileID: 1414983661}
   spawnRadius: 25
