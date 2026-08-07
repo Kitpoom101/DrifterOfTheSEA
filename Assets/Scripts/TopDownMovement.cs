@@ -60,9 +60,35 @@ public class TopDownMovement : MonoBehaviour
         rb.MoveRotation(rb.rotation * Quaternion.Euler(0f, turnAmount, 0f));
     }
 
+    private float activeBoostMultiplier = 1f;
+    private Coroutine activeBoostCoroutine;
+
+    /// <summary>
+    /// Applies a speed multiplier for a set duration.
+    /// If a boost is already active, it resets the duration and applies the new multiplier.
+    /// </summary>
+    public void ApplySpeedBoost(float multiplier, float duration)
+    {
+        if (activeBoostCoroutine != null)
+        {
+            StopCoroutine(activeBoostCoroutine);
+        }
+        activeBoostCoroutine = StartCoroutine(SpeedBoostCoroutine(multiplier, duration));
+    }
+
+    private System.Collections.IEnumerator SpeedBoostCoroutine(float multiplier, float duration)
+    {
+        activeBoostMultiplier = multiplier;
+        Debug.Log($"Speed Boost active! Multiplier: {multiplier}x for {duration} seconds.");
+        yield return new WaitForSeconds(duration);
+        activeBoostMultiplier = 1f;
+        Debug.Log("Speed Boost expired.");
+        activeBoostCoroutine = null;
+    }
+
     private void Drive()
     {
-        float speed = moveSpeed * (IsDrifting ? driftSpeedMultiplier : 1f);
+        float speed = moveSpeed * (IsDrifting ? driftSpeedMultiplier : 1f) * activeBoostMultiplier;
         // W/S always thrusts along facing direction.
         Vector3 forwardMove = transform.forward * moveInput;
 

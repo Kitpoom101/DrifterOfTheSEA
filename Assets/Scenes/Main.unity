@@ -151,7 +151,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d156b36e2914a7445889431f27c45305, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemPrefab: {fileID: 600099809045636927, guid: 814bb428a16691847bce5db884bedba5, type: 3}
+  spawnableItems:
+  - prefab: {fileID: 600099809045636927, guid: 814bb428a16691847bce5db884bedb11, type: 3}
+    spawnWeight: 45
+  - prefab: {fileID: 600099809045636927, guid: 814bb428a16691847bce5db884bedb22, type: 3}
+    spawnWeight: 15
+  - prefab: {fileID: 600099809045636927, guid: 814bb428a16691847bce5db884bedb33, type: 3}
+    spawnWeight: 5
+  - prefab: {fileID: 600099809045636927, guid: 814bb428a16691847bce5db884bedb44, type: 3}
+    spawnWeight: 15
+  - prefab: {fileID: 600099809045636927, guid: 814bb428a16691847bce5db884bedb55, type: 3}
+    spawnWeight: 15
+  - prefab: {fileID: 600099809045636927, guid: 814bb428a16691847bce5db884bedb66, type: 3}
+    spawnWeight: 5
   itemHeight: 0.5
   target: {fileID: 1414983661}
   spawnRadius: 25
@@ -404,6 +416,7 @@ GameObject:
   - component: {fileID: 874883184}
   - component: {fileID: 874883183}
   - component: {fileID: 874883182}
+  - component: {fileID: 874883189}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -451,6 +464,24 @@ MonoBehaviour:
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
   m_PresetInfoIsWorld: 0
+--- !u!114 &874883189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 874883181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 832001bc2b9179244a033b9b208e4cfd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scoreText: {fileID: 1247371967}
+  speedText: {fileID: 1688754687}
+  heartImages:
+  - {fileID: 1395056244}
+  - {fileID: 877751551}
+  - {fileID: 137678198}
 --- !u!223 &874883184
 Canvas:
   m_ObjectHideFlags: 0
@@ -898,6 +929,7 @@ GameObject:
   - component: {fileID: 1414983664}
   - component: {fileID: 1414983663}
   - component: {fileID: 1414983662}
+  - component: {fileID: 1414983669}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -960,6 +992,20 @@ MonoBehaviour:
   driftTraction: 2.5
   driftTurnSpeedMultiplier: 1.6
   driftSpeedMultiplier: 0.9
+--- !u!114 &1414983669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414983660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 832001bc2b9179244a033b9b208e4cfb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHearts: 3
+  currentHearts: 3
 --- !u!54 &1414983664
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1399,6 +1445,51 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 814bb428a16691847bce5db884bedba5, type: 3}
+--- !u!1 &1600000000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1600000001}
+  - component: {fileID: 1600000002}
+  m_Layer: 0
+  m_Name: GameOverManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1600000001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600000000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1600000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600000000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 832001bc2b9179244a033b9b208e4cfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerStats: {fileID: 1414983669}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1411,3 +1502,4 @@ SceneRoots:
   - {fileID: 1971820875}
   - {fileID: 874883185}
   - {fileID: 1878068264}
+  - {fileID: 1600000001}
