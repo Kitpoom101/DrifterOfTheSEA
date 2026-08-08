@@ -17,7 +17,7 @@ public class ItemSpawner : MonoBehaviour
 
     [Header("Items")]
     [SerializeField] private List<SpawnableItem> spawnableItems = new List<SpawnableItem>();
-    [SerializeField] private float itemHeight = 0.5f; // sits above the floor
+    [SerializeField] private float itemHeight = 3.5f; // sits above the floor
 
     [Header("Spawn Area")]
     [SerializeField] private Transform target; // usually the player
@@ -60,11 +60,12 @@ public class ItemSpawner : MonoBehaviour
         do
         {
             randomOffset = Random.insideUnitCircle * spawnRadius;
-        } while (randomOffset.magnitude < minDistanceFromTarget);
+        } while (randomOffset.magnitude < minDistanceFromTarget); //check if its too close to center from target
 
         Vector3 spawnPos = target.position + new Vector3(randomOffset.x, itemHeight, randomOffset.y);
+        float spawnRot = Random.Range(0f, 360f);
 
-        GameObject item = GetOrCreatePooledItem(selectedPrefab, spawnPos, Quaternion.identity);
+        GameObject item = GetOrCreatePooledItem(selectedPrefab, spawnPos, Quaternion.Euler(0, spawnRot, 0));
         spawnedItems.Add(item);
     }
 

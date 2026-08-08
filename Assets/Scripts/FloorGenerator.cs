@@ -101,6 +101,6 @@ public class InfiniteFloorGenerator : MonoBehaviour
 
     private Vector3 CoordToWorld(Vector2Int coord)
     {
-        return new Vector3(coord.x * tileSize, 0f, coord.y * tileSize);
+        return new Vector3(coord.x * tileSize, -3f, coord.y * tileSize);
     }
 }

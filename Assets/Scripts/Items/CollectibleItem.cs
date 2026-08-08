@@ -24,6 +24,9 @@ public class CollectibleItem : MonoBehaviour
     [Header("Heart Settings")]
     [SerializeField] private int heartChangeAmount = 1;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+
     private ItemSpawner spawner;
     private GameObject prefabSource;
 
@@ -49,7 +52,6 @@ public class CollectibleItem : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;
-        Debug.Log(itemType);
 
         switch (itemType)
         {
@@ -57,6 +59,7 @@ public class CollectibleItem : MonoBehaviour
                 if (ScoreManager.Instance != null)
                 {
                     ScoreManager.Instance.AddScore(scoreValue);
+                    audioSource.Play();
                 }
                 else
                 {
@@ -78,7 +81,6 @@ public class CollectibleItem : MonoBehaviour
 
             case ItemType.Enemy:
                 PlayerStats statsEnemy = other.GetComponent<PlayerStats>();
-                Debug.Log(itemType + "Ran here");
                 if (statsEnemy != null)
                 {
                     statsEnemy.TakeDamage(heartChangeAmount);
