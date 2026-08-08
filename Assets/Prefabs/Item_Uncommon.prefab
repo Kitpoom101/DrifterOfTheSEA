@@ -123,7 +123,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemType: 0
   itemName: Uncommon Barrel
-  scoreValue: 5
+  scoreValue: 500
   minBoost: 2
   maxBoost: 10
   boostDuration: 3

@@ -80,6 +80,8 @@ public class GameOverManager : MonoBehaviour
         CanvasScaler scaler = gameOverUIInstance.GetComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+        scaler.matchWidthOrHeight = 0.5f;
 
         // 2. Background Panel
         GameObject panelObj = new GameObject("BackgroundPanel", typeof(Image));
@@ -98,14 +100,17 @@ public class GameOverManager : MonoBehaviour
         Text titleText = titleObj.GetComponent<Text>();
         titleText.text = "GAME OVER";
         titleText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        titleText.fontSize = 90;
+        titleText.fontSize = GetResponsiveFontSize(90, 42, 110);
         titleText.fontStyle = FontStyle.Bold;
         titleText.color = new Color(0.95f, 0.25f, 0.25f, 1f); // Vibrant Red
         titleText.alignment = TextAnchor.MiddleCenter;
+        titleText.resizeTextForBestFit = true;
+        titleText.resizeTextMinSize = 36;
+        titleText.resizeTextMaxSize = 110;
 
         RectTransform titleRect = titleObj.GetComponent<RectTransform>();
         titleRect.anchoredPosition = new Vector2(0, 200);
-        titleRect.sizeDelta = new Vector2(800, 150);
+        titleRect.sizeDelta = GetResponsiveSize(0.6f, 0.14f, 600f, 1000f, 90f, 180f);
 
         // 4. Score Text
         int finalScore = ScoreManager.Instance != null ? ScoreManager.Instance.CurrentScore : 0;
@@ -114,13 +119,16 @@ public class GameOverManager : MonoBehaviour
         Text scoreText = scoreObj.GetComponent<Text>();
         scoreText.text = $"FINAL SCORE: {finalScore}";
         scoreText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        scoreText.fontSize = 40;
+        scoreText.fontSize = GetResponsiveFontSize(40, 24, 60);
         scoreText.color = Color.white;
         scoreText.alignment = TextAnchor.MiddleCenter;
+        scoreText.resizeTextForBestFit = true;
+        scoreText.resizeTextMinSize = 20;
+        scoreText.resizeTextMaxSize = 60;
 
         RectTransform scoreRect = scoreObj.GetComponent<RectTransform>();
         scoreRect.anchoredPosition = new Vector2(0, 50);
-        scoreRect.sizeDelta = new Vector2(800, 80);
+        scoreRect.sizeDelta = GetResponsiveSize(0.7f, 0.08f, 500f, 900f, 50f, 100f);
 
         // 5. Restart Button
         CreateButton(panelObj.transform, "RestartButton", "RESTART", new Vector2(0, -100), RestartGame);
@@ -154,7 +162,7 @@ public class GameOverManager : MonoBehaviour
 
         RectTransform btnRect = btnObj.GetComponent<RectTransform>();
         btnRect.anchoredPosition = position;
-        btnRect.sizeDelta = new Vector2(300, 65);
+        btnRect.sizeDelta = GetResponsiveSize(0.3f, 0.08f, 220f, 420f, 56f, 90f);
 
         // Button Text Child
         GameObject txtObj = new GameObject("Label", typeof(Text));
@@ -163,15 +171,31 @@ public class GameOverManager : MonoBehaviour
         Text txt = txtObj.GetComponent<Text>();
         txt.text = textLabel;
         txt.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        txt.fontSize = 24;
+        txt.fontSize = GetResponsiveFontSize(24, 18, 36);
         txt.fontStyle = FontStyle.Bold;
         txt.color = Color.white;
         txt.alignment = TextAnchor.MiddleCenter;
+        txt.resizeTextForBestFit = true;
+        txt.resizeTextMinSize = 16;
+        txt.resizeTextMaxSize = 36;
 
         RectTransform txtRect = txtObj.GetComponent<RectTransform>();
         txtRect.anchorMin = Vector2.zero;
         txtRect.anchorMax = Vector2.one;
         txtRect.sizeDelta = Vector2.zero;
+    }
+
+    private int GetResponsiveFontSize(float baseSize, int minSize, int maxSize)
+    {
+        float reference = Mathf.Min(Screen.width, Screen.height);
+        return Mathf.Clamp(Mathf.RoundToInt(baseSize * (reference / 1080f)), minSize, maxSize);
+    }
+
+    private Vector2 GetResponsiveSize(float widthRatio, float heightRatio, float minWidth, float maxWidth, float minHeight, float maxHeight)
+    {
+        float width = Mathf.Clamp(Screen.width * widthRatio, minWidth, maxWidth);
+        float height = Mathf.Clamp(Screen.height * heightRatio, minHeight, maxHeight);
+        return new Vector2(width, height);
     }
 
     public void RestartGame()

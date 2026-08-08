@@ -161,14 +161,14 @@ MonoBehaviour:
   - prefab: {fileID: 600099809045636927, guid: 814bb428a16691847bce5db884bedb44, type: 3}
     spawnWeight: 60
   - prefab: {fileID: 600099809045636927, guid: 814bb428a16691847bce5db884bedb55, type: 3}
-    spawnWeight: 45
+    spawnWeight: 85
   - prefab: {fileID: 600099809045636927, guid: 814bb428a16691847bce5db884bedb66, type: 3}
     spawnWeight: 30
   itemHeight: 0.5
   target: {fileID: 1414983661}
-  spawnRadius: 25
+  spawnRadius: 35
   minDistanceFromTarget: 5
-  spawnInterval: 2
+  spawnInterval: 1
   maxActiveItems: 20
 --- !u!4 &34169512
 Transform:
@@ -214,8 +214,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65c61a659bda95442adb7332cef44c5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tilePrefab: {fileID: 8705175828103218102, guid: c614d18991c37ef41821939cebfe0e6a, type: 3}
-  tileSize: 20
+  tileSize: 50
+  autoDetectTileSize: 1
   target: {fileID: 1414983661}
   viewDistance: 8
   tilePrefabs:
@@ -267,13 +267,13 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 874883185}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 478, y: 204}
+  m_AnchoredPosition: {x: 680.9998, y: 400.99994}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &578622783
@@ -535,12 +535,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -774,13 +774,13 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 874883185}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 358, y: 204}
+  m_AnchoredPosition: {x: 530.9998, y: 400.99994}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1128717096
@@ -928,7 +928,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -386.89, y: 204}
+  m_AnchoredPosition: {x: -654, y: 401.99994}
   m_SizeDelta: {x: 484.2286, y: 86.1025}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1247371967
@@ -978,8 +978,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 56
-  m_fontSizeBase: 56
+  m_fontSize: 64
+  m_fontSizeBase: 64
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1058,13 +1058,13 @@ RectTransform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 874883185}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 598, y: 204}
+  m_AnchoredPosition: {x: 831, y: 401}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1395056247
@@ -1250,11 +1250,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 20
+  reverseSpeedMultiplier: 0.6
   turnSpeed: 180
   normalTraction: 12
-  driftTraction: 2.5
-  driftTurnSpeedMultiplier: 1.6
-  driftSpeedMultiplier: 0.9
+  boostMultiplier: 2
+  boostDuration: 1.3
 --- !u!54 &1414983664
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1657,7 +1657,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -386.89, y: 128}
+  m_AnchoredPosition: {x: -654, y: 301}
   m_SizeDelta: {x: 484.2286, y: 86.1025}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1688754687
@@ -1695,9 +1695,9 @@ MonoBehaviour:
   m_colorMode: 2
   m_fontColorGradient:
     topLeft: {r: 0, g: 0.99371064, b: 0.94218904, a: 1}
-    topRight: {r: 0, g: 0.99371064, b: 0.94218904, a: 1}
+    topRight: {r: 0, g: 0.99215686, b: 0.15384886, a: 1}
     bottomLeft: {r: 1, g: 0.835761, b: 0.14779866, a: 1}
-    bottomRight: {r: 1, g: 0.835761, b: 0.14779866, a: 1}
+    bottomRight: {r: 1, g: 0.32285464, b: 0.1490196, a: 1}
   m_fontColorGradientPreset: {fileID: 0}
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
@@ -1707,8 +1707,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 56
-  m_fontSizeBase: 56
+  m_fontSize: 64
+  m_fontSizeBase: 64
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

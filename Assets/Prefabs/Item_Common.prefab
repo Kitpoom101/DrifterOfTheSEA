@@ -121,7 +121,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemType: 0
   itemName: Common Fish
-  scoreValue: 1
+  scoreValue: 100
   minBoost: 2
   maxBoost: 10
   boostDuration: 3
