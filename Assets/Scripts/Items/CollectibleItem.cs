@@ -25,7 +25,7 @@ public class CollectibleItem : MonoBehaviour
     [SerializeField] private int heartChangeAmount = 1;
 
     [Header("Audio")]
-    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip pickUp;
 
     private ItemSpawner spawner;
     private GameObject prefabSource;
@@ -52,14 +52,13 @@ public class CollectibleItem : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;
-
+        AudioManager.Instance.PlayPickupAudio(pickUp);
         switch (itemType)
         {
             case ItemType.Score:
                 if (ScoreManager.Instance != null)
                 {
                     ScoreManager.Instance.AddScore(scoreValue);
-                    audioSource.Play();
                 }
                 else
                 {
@@ -75,6 +74,7 @@ public class CollectibleItem : MonoBehaviour
                     float randomBoost = UnityEngine.Random.Range(minBoost, maxBoost);
                     randomBoost = Mathf.Round(randomBoost * 10f) / 10f; // clean formatting
                     movement.ApplySpeedBoost(randomBoost, boostDuration);
+                    //AudioManager.Instance.PlayPickupAudio();
                 }
                 Debug.Log($"Collected {itemName} (Speed Boost Active!)");
                 break;

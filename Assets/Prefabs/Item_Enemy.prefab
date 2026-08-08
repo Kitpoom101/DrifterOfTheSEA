@@ -128,8 +128,7 @@ MonoBehaviour:
   maxBoost: 0
   boostDuration: 0
   heartChangeAmount: 1
-  pickupSound: {fileID: 0}
-  audioSource: {fileID: 0}
+  pickUp: {fileID: 8300000, guid: fdb84b7cb2768c342a75ff214ddc752b, type: 3}
 --- !u!1001 &2805721564775332528
 PrefabInstance:
   m_ObjectHideFlags: 0

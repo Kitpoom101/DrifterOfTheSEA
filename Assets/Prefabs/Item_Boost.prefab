@@ -128,6 +128,7 @@ MonoBehaviour:
   maxBoost: 10
   boostDuration: 3
   heartChangeAmount: 0
+  pickUp: {fileID: 8300000, guid: 74410c10f0b97e3499be7cf12b71880b, type: 3}
 --- !u!1001 &5745267510006476288
 PrefabInstance:
   m_ObjectHideFlags: 0

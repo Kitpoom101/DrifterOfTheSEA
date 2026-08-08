@@ -125,3 +125,4 @@ MonoBehaviour:
   maxBoost: 0
   boostDuration: 0
   heartChangeAmount: 1
+  pickUp: {fileID: 8300000, guid: 74410c10f0b97e3499be7cf12b71880b, type: 3}

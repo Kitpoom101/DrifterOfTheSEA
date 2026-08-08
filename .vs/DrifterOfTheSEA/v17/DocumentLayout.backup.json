@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "E:\\Unity\\Game\\DrifterOfTheSEA\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|e:\\unity\\game\\drifterofthesea\\assets\\scripts\\items\\collectibleitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\items\\collectibleitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|e:\\unity\\game\\drifterofthesea\\assets\\scripts\\playerstats.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\playerstats.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Shader\\NewUnlitShader.shader||{3B902123-F8A7-4915-9F01-361F908088D0}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Shader\\NewUnlitShader.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
+      "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|E:\\Unity\\Game\\DrifterOfTheSEA\\assets\\scripts\\items\\itemspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\items\\itemspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|E:\\Unity\\Game\\DrifterOfTheSEA\\assets\\scripts\\topdowncameracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -17,10 +21,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|E:\\Unity\\Game\\DrifterOfTheSEA\\assets\\scripts\\topdownmovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\topdownmovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|E:\\Unity\\Game\\DrifterOfTheSEA\\assets\\scripts\\items\\itemspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\items\\itemspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{39A45DEE-8D64-703D-C471-91C6940FD748}|Assembly-CSharp.csproj|E:\\Unity\\Game\\DrifterOfTheSEA\\assets\\scripts\\floorgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -43,38 +43,41 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "CollectibleItem.cs",
+              "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\Items\\CollectibleItem.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Items\\CollectibleItem.cs",
+              "ToolTip": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\Items\\CollectibleItem.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Items\\CollectibleItem.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAA+wDIAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-07T18:22:18.664Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "PlayerStats.cs",
               "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\PlayerStats.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\PlayerStats.cs",
               "ToolTip": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\PlayerStats.cs",
               "RelativeToolTip": "Assets\\Scripts\\PlayerStats.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAzAAAAAAAAAA==",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAIwDkAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-07T18:06:57.414Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "NewUnlitShader.shader",
-              "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Shader\\NewUnlitShader.shader",
-              "RelativeDocumentMoniker": "Assets\\Shader\\NewUnlitShader.shader",
-              "ToolTip": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Shader\\NewUnlitShader.shader",
-              "RelativeToolTip": "Assets\\Shader\\NewUnlitShader.shader",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
-              "WhenOpened": "2026-08-07T06:38:25.426Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 2,
               "Title": "ItemSpawner.cs",
               "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\Items\\ItemSpawner.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Items\\ItemSpawner.cs",
               "ToolTip": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\Items\\ItemSpawner.cs",
               "RelativeToolTip": "Assets\\Scripts\\Items\\ItemSpawner.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAAwDgAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAkwAcAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-05T14:55:48.32Z"
+              "WhenOpened": "2026-08-05T14:55:48.32Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -86,7 +89,8 @@
               "RelativeToolTip": "Assets\\Scripts\\Items\\Collectabel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-05T14:55:10.995Z"
+              "WhenOpened": "2026-08-05T14:55:10.995Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -102,7 +106,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "TopDownCameraController.cs",
               "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\TopDownCameraController.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\TopDownCameraController.cs",
@@ -114,7 +118,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "TopDownMovement.cs",
               "DocumentMoniker": "E:\\Unity\\Game\\DrifterOfTheSEA\\Assets\\Scripts\\TopDownMovement.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\TopDownMovement.cs",
